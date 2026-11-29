@@ -138,7 +138,7 @@ footer.closing > .wrap {
 .modal__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
 @media (max-width: 1023px) {
   .bio-photo { margin-top: var(--s-6); }
-  .hero--split { height: auto; min-height: 0; padding-bottom: var(--s-7); }
+  main > section.hero.hero--split { height: auto; min-height: 0; padding: calc(var(--nav, 72px) + var(--s-6)) 0 var(--s-7); }
   .hero--split .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero--split .hero__text { grid-column: 1 / -1; }
   .hero--split .hero__media { display: none; }
