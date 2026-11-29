@@ -143,8 +143,10 @@ footer.closing > .wrap {
   .hero--split .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero--split .hero__text { grid-column: 1 / -1; }
   .hero--split .hero__media { display: none; }
+  .hero--split .btn-row { flex-wrap: nowrap; gap: var(--s-3); }
 }
 @media (max-width: 639px) {
+  .hero--split .btn-row .btn { font-size: clamp(12px, 3.3vw, 14px); padding: 10px 14px; white-space: nowrap; }
   .nav__actions { display: none; }
   .nav__logo { font-size: 16px; gap: 8px; max-width: calc(100% - 56px); }
   .nav__logo-img { width: 26px; height: 26px; }
