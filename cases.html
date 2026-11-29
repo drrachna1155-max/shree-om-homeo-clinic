@@ -45,32 +45,74 @@
       --display-tracking-xl: -0.026em;
     }
 
-    main>section.page-head {
-      height: auto;
-      min-height: 0;
-      padding: calc(var(--nav, 72px) + var(--s-7)) 0 var(--s-5);
+    .actionbar {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      height: 0 !important;
     }
-
-    main>section#all-cases,
+    :root {
+      --bar: 0px !important;
+    }
+    main > header.page-head,
+    main > .page-head {
+      height: auto !important;
+      min-height: 0 !important;
+      padding: calc(var(--nav, 72px) + var(--s-4)) 0 var(--s-2) !important;
+    }
+    main > section#all-cases {
+      height: auto !important;
+      min-height: 0 !important;
+      padding: var(--s-3) 0 var(--s-6) !important;
+    }
+    #all-cases .section-head {
+      max-width: 780px;
+      margin-bottom: var(--s-4);
+      display: grid;
+      gap: var(--s-2);
+    }
+    #all-cases-h {
+      font-size: clamp(20px, 2vw + 10px, 30px);
+      line-height: 1.25;
+    }
+    #all-cases-h .muted {
+      display: block;
+      font-family: var(--font-text);
+      font-size: clamp(14px, 0.4vw + 12px, 16px);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: var(--s-2);
+    }
     footer.closing {
-      height: auto;
-      min-height: 0;
-      padding: clamp(48px, 5vw, 72px) 0 calc(clamp(48px, 5vw, 72px) + var(--bar));
+      height: auto !important;
+      min-height: 0 !important;
+      padding-top: clamp(20px, 3vw, 32px) !important;
+      padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
+      border-top: 1px solid var(--line);
     }
-
-    footer.closing>.wrap {
+    footer.closing > .wrap {
       height: auto;
-      grid-template-rows: auto auto;
-      row-gap: var(--s-7);
+      grid-template-rows: auto;
+      row-gap: var(--s-4);
     }
+    .closing__links { display: grid; gap: var(--s-4); }
+    .closing__links > .grid { row-gap: var(--s-4); }
+    .closing__links .footer__lede { font-size: var(--t-small); line-height: 1.45; margin-top: var(--s-2); }
+    .footer__col h3 { font-size: var(--t-label); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s-2); }
+    .footer ul { display: grid; gap: 6px; }
+    .footer ul a:not(.btn) { min-height: unset; min-width: unset; padding: 2px 0; font-size: var(--t-small); line-height: 1.4; color: var(--ink); }
+    .footer ul li { min-height: unset; font-size: var(--t-small); line-height: 1.4; color: var(--ink); }
+    .footer__legal { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: 12px; }
 
     @media (max-width: 1279px) {
-
-      main>section.page-head,
-      main>section#all-cases,
+      main > header.page-head,
+      main > .page-head,
+      main > section#all-cases,
       footer.closing {
-        height: auto;
-        min-height: 0;
+        height: auto !important;
+        min-height: 0 !important;
       }
     }
 
@@ -289,9 +331,25 @@
         height: 26px;
       }
 
-      .footer__col {
-        grid-column: 1 / -1;
+      main > header.page-head,
+      main > .page-head {
+        padding: calc(var(--nav, 56px) + var(--s-3)) 0 var(--s-2) !important;
       }
+      .page-head h1 { font-size: clamp(24px, 6.5vw, 32px) !important; margin: var(--s-2) 0 var(--s-2) !important; }
+      .page-head p.lead { font-size: 14px !important; line-height: 1.45 !important; }
+      main > section#all-cases {
+        padding: var(--s-3) 0 var(--s-5) !important;
+      }
+      #all-cases .section-head { margin-bottom: var(--s-3); }
+      #all-cases-h { font-size: clamp(18px, 4.8vw, 22px); line-height: 1.25; }
+      #all-cases-h .muted { font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
+      footer.closing {
+        padding-top: var(--s-4) !important;
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+      }
+      .footer .grid > .span-4 { grid-column: 1 / -1; margin-bottom: var(--s-2); }
+      .closing__links .footer__col { grid-column: span 6; }
+      .closing__links > .grid { row-gap: var(--s-4); column-gap: var(--s-3); }
 
       .case-card {
         padding: var(--s-5);
@@ -335,6 +393,7 @@
               <div class="menu-col span-3 start-10">
                 <p class="t-label">Consultations</p>
                 <a href="index.html#appointment">Book an appointment<span>Mon – Sat, 10:00 – 18:00</span></a>
+                <a href="tel:+918125635979">Call clinic<span>+91 81256 35979 / +91 99480 64669</span></a>
                 <a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">WhatsApp clinic<span>+91 99480 64669</span></a>
               </div>
             </div>
@@ -356,19 +415,18 @@
   </header>
 
   <main id="top">
-    <section class="page-head">
+    <header class="page-head">
       <div class="wrap">
         <a class="t-small muted" href="index.html#cases">&larr; Back to home</a>
         <h1>Patient Case Summaries</h1>
         <p class="lead">Explore six anonymised patient case summaries based on clinical consultations and follow-up observations. These summaries provide insights into individual health concerns, symptoms and supportive care approaches.</p>
       </div>
-    </section>
+    </header>
 
-    <section class="section ground-surface" id="all-cases" style="--h: 1" aria-labelledby="all-cases-h">
+    <section class="section ground-surface" id="all-cases" aria-labelledby="all-cases-h">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="all-cases-h">Documented follow-ups. <span class="muted">De-identified to protect patient
-              privacy.</span></h2>
+          <h2 id="all-cases-h">Patient Case Summaries <span class="muted">Explore six anonymised patient case summaries based on clinical consultations and follow-up observations.</span></h2>
         </div>
         <div class="grid">
           <article class="case-card span-4">
@@ -408,66 +466,6 @@
           </article>
           <article class="case-card span-4">
             <div>
-              <p class="case-card__meta">Case 04 · Clinic follow-up</p>
-              <h3>Case summary 04</h3>
-              <p>Share the details for your fourth documented case and it will be added here.</p>
-            </div>
-            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
-          </article>
-          <article class="case-card span-4">
-            <div>
-              <p class="case-card__meta">Case 05 · Clinic follow-up</p>
-              <h3>Case summary 05</h3>
-              <p>Share the details for your fifth documented case and it will be added here.</p>
-            </div>
-            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
-          </article>
-          <article class="case-card span-4">
-            <div>
-              <p class="case-card__meta">Case 06 · Clinic follow-up</p>
-              <h3>Case summary 06</h3>
-              <p>Share the details for your sixth documented case and it will be added here.</p>
-            </div>
-            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
-          </article>
-        </div>
-        <p class="t-small" style="margin-top: var(--s-5);">Outcomes vary by patient, condition, and duration of care.
-          Summaries are de-identified to protect patient privacy.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer closing" id="contact" aria-label="Clinic footer">
-    <div class="wrap">
-      <div class="closing__links">
-        <div class="grid">
-          <div class="span-4 stack-4">
-            <a class="nav__logo" href="index.html">
-              <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
-              <span>Shree OM Homeo Clinic</span>
-            </a>
-            <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam, Hyderabad.
-            </p>
-          </div>
-          <div class="span-2 footer__col">
-            <h3>Clinic</h3>
-            <ul>
-              <li><a href="specialties.html">All specialties</a></li>
-              <li><a href="index.html#clinic">Inside the clinic</a></li>
-              <li><a href="index.html#biography">Dr. Rachana Tiwari</a></li>
-            </ul>
-          </div>
-          <div class="span-2 footer__col">
-            <h3>Outcomes</h3>
-            <ul>
-              <li><a href="cases.html">All 6 cases</a></li>
-              <li><a href="index.html#appointment">Request an appointment</a></li>
-            </ul>
-          </div>
-          <a class="btn btn--secondary" href="case.html?id=3">Read case summary</a>
-          </article>
-          <article class="case-card span-4">
-            <div>
               <figure class="case-card__media"><img src="assets/img/cases/04-pterygium.webp"
                   alt="Pterygium diagram showing abnormal growth of the conjunctiva on the cornea" width="600"
                   height="600"></figure>
@@ -492,56 +490,6 @@
           </article>
           <article class="case-card span-4">
             <div>
-              <p class="case-card__meta">Case 06 · Clinic follow-up</p>
-              <h3>Case summary 06</h3>
-              <p>Share the details for your sixth documented case and it will be added here.</p>
-            </div>
-            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
-          </article>
-        </div>
-        <p class="t-small" style="margin-top: var(--s-5);">Outcomes vary by patient, condition, and duration of care.
-          Summaries are de-identified to protect patient privacy.</p>
-      </div>
-      </section>
-      </main>
-
-      <footer class="footer closing" id="contact" aria-label="Clinic footer">
-        <div class="wrap">
-          <div class="closing__links">
-            <div class="grid">
-              <div class="span-4 stack-4">
-                <a class="nav__logo" href="index.html">
-                  <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
-                  <span>Shree OM Homeo Clinic</span>
-                </a>
-                <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam,
-                  Hyderabad.</p>
-              </div>
-              <div class="footer__legal">
-                <span>&copy; 2026 Shree OM Homeo Clinic &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a
-                    href="terms.html">Terms</a></span>
-                <div class="socials"></div>
-              </div>
-            </div>
-          </div>
-      </footer>
-
-      <div class="modal" id="detail-modal" hidden aria-hidden="true">
-        <div class="modal__backdrop" data-close-modal></div>
-        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-          <div class="modal__head">
-            <p class="t-label muted" id="modal-eyebrow"></p>
-            <button class="modal__close" type="button" aria-label="Close dialog" data-close-modal>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <a class="btn btn--secondary" href="case.html?id=5">Read case summary</a>
-          </article>
-          <article class="case-card span-4">
-            <div>
               <figure class="case-card__media"><img src="assets/img/cases/06-syringomyelia.webp"
                   alt="Syringomyelia (Syrinx) spinal cord diagram" width="600" height="600"></figure>
               <p class="case-card__meta">Case 06 · Nerve &amp; Spine · Female, 34 years</p>
@@ -555,27 +503,77 @@
         <p class="t-small" style="margin-top: var(--s-5);">Outcomes vary by patient, condition, and duration of care.
           Summaries are de-identified to protect patient privacy.</p>
       </div>
-      </section>
-      </main>
+    </section>
+  </main>
 
-      <footer class="footer closing" id="contact" aria-label="Clinic footer">
-        <div class="wrap">
-          <div class="closing__links">
-            <div class="grid">
-              <div class="span-4 stack-4">
-                <a class="nav__logo" href="index.html">
-                  <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
-                  <span>Shree OM Homeo Clinic</span>
-                </a>
-                <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam,
-                  Hyderabad.</p>
-              </div>
-            </div>
+  <footer class="footer closing" id="contact" aria-label="Clinic footer">
+    <div class="wrap">
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href="index.html">
+              <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+              <span>Shree OM Homeo Clinic</span>
+            </a>
+            <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam, Hyderabad.</p>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Clinic</h3>
+            <ul>
+              <li><a href="specialties.html">All specialties</a></li>
+              <li><a href="index.html#clinic">Inside the clinic</a></li>
+              <li><a href="index.html#biography">Dr. Rachana Tiwari</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Outcomes</h3>
+            <ul>
+              <li><a href="cases.html">All 6 cases</a></li>
+              <li><a href="index.html#appointment">Request an appointment</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Hours</h3>
+            <ul>
+              <li>Mon – Sat: 10:00 – 18:00</li>
+              <li>Sunday: Closed</li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+918125635979">+91 81256 35979</a></li>
+              <li><a href="tel:+919948064669">+91 99480 64669</a></li>
+              <li><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <span>&copy; 2026 Shree OM Homeo Clinic &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>
+          <div class="socials"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-            <script type="module" src="assets/system.js"></script>
-            <script type="module" src="assets/motion/motion.js"></script>
-            <script type="module" src="assets/layout/layout.js"></script>
-            <script src="app.js?v=2"></script>
+  <div class="modal" id="detail-modal" hidden aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <p class="t-label muted" id="modal-eyebrow"></p>
+        <button class="modal__close" type="button" aria-label="Close dialog" data-close-modal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <div class="modal__body" id="modal-body"></div>
+      <div class="modal__foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/system.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/layout/layout.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
-
 </html>

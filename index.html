@@ -33,6 +33,16 @@
   --display-tracking: -0.02em;
   --display-tracking-xl: -0.026em;
 }
+.actionbar {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+}
+:root {
+  --bar: 0px !important;
+}
 main > section:not(.hero, [data-moment="pinned-chapters"]) {
   height: auto;
   min-height: 0;
@@ -119,16 +129,14 @@ footer.closing > .wrap {
 }
 .bio-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); width: min(420px, 100%); aspect-ratio: 3 / 4; margin-inline: auto; background: var(--surface); }
 .bio-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-.hero__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); }
-.hero__stats dt { font-size: clamp(11px, 2.6vw, 14px); color: var(--muted); white-space: nowrap; }
-.hero__stats dd { margin: var(--s-1) 0 0; font-family: var(--font-display); font-size: clamp(15px, 3.8vw, 24px); color: var(--ink); white-space: nowrap; }
+.hero__socials { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.hero__social-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: var(--t-small); font-weight: 500; text-decoration: none; transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.hero__social-link:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31, 30, 29, 0.08); }
+.hero__social-link svg { flex-shrink: 0; color: var(--muted); transition: color 180ms ease; }
+.hero__social-link--yt:hover svg { color: #ff0000; }
+.hero__social-link--fb:hover svg { color: #1877f2; }
+.hero__social-link--ig:hover svg { color: #e1306c; }
 .clinic-visit-note { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-3); }
-.clinic-visit-note p { margin: 0; font-size: var(--t-small); color: var(--muted); line-height: 1.55; }
-.clinic-visit-note strong { color: var(--ink); font-weight: 500; }
-.footer__col a { overflow-wrap: anywhere; word-break: break-word; }
-@media (max-width: 639px) {
-  .hero__stats { gap: var(--s-2); margin-top: var(--s-5); padding-top: var(--s-4); }
-}
 [data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--contain > img { object-fit: contain; background: var(--surface); }
 .case-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
 .case-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31, 30, 29, 0.06); }
@@ -242,7 +250,9 @@ footer.closing > .wrap {
   .hero--split .btn-row { flex-direction: row; flex-wrap: nowrap; align-items: center; width: auto; gap: var(--s-2); }
   .hero--split .btn-row .btn { width: auto; flex: 0 1 auto; font-size: clamp(12px, 3.2vw, 14px); padding: 10px 14px; white-space: nowrap; }
   .hero--split .btn-row > .btn--secondary { border: 1px solid var(--line-strong); text-decoration: none; }
-  .hero__stats { margin-top: var(--s-5); padding-top: var(--s-4); }
+  .hero__socials { gap: var(--s-2); margin-top: var(--s-4); padding-top: var(--s-3); }
+  .hero__social-link { min-height: 36px; padding: 6px 12px; font-size: 13px; gap: 6px; }
+  .hero__social-link svg { width: 16px; height: 16px; }
 
   .nav__actions { display: none; }
   .nav__logo { font-size: 16px; gap: 8px; max-width: calc(100% - 56px); }
@@ -374,6 +384,7 @@ footer.closing > .wrap {
             <div class="menu-col span-3 start-10">
               <p class="t-label">Consultations</p>
               <a href="#appointment">Book an appointment<span>Mon – Sat, 10:00 – 18:00</span></a>
+              <a href="tel:+918125635979">Call clinic<span>+91 81256 35979 / +91 99480 64669</span></a>
               <a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">WhatsApp clinic<span>+91 99480 64669</span></a>
             </div>
           </div>
@@ -404,11 +415,20 @@ footer.closing > .wrap {
             <a class="btn btn--primary" href="#appointment">Request an appointment<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
             <a class="btn btn--secondary" href="#specialties">See specialties</a>
           </div>
-          <dl class="hero__stats">
-            <div><dt>Clinical practice</dt><dd>15+ years</dd></div>
-            <div><dt>Patients consulted</dt><dd>10,000+</dd></div>
-            <div><dt>Chronic care areas</dt><dd>All specialties</dd></div>
-          </dl>
+          <div class="hero__socials" aria-label="Official clinic channels">
+            <a href="https://youtube.com/@drrachnatiwari?si=CmtmO2-JAvnq3Rbc" target="_blank" rel="noopener noreferrer" class="hero__social-link hero__social-link--yt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube</span>
+            </a>
+            <a href="https://facebook.com/dr.rachna41322" target="_blank" rel="noopener noreferrer" class="hero__social-link hero__social-link--fb">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/shri_om_homeoclinic_drachana?knvt=MXBxaXVkNWhyaml5NQ==" target="_blank" rel="noopener noreferrer" class="hero__social-link hero__social-link--ig">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>Instagram</span>
+            </a>
+          </div>
         </div>
         <div class="hero__media span-6 start-7">
           <img src="assets/img/clinic-consultation-room.webp" alt="Dr. Rachana Tiwari reviewing patient records during a consultation at Shree OM Homeo Clinic" style="--ly-pos: 50% 45%" fetchpriority="high" data-source="client" data-subject="consultation room">
@@ -499,7 +519,7 @@ footer.closing > .wrap {
         </ol>
         <div class="clinic-visit-note">
           <p><strong>What to bring:</strong> Prior prescriptions, MRI or CT scans, ultrasound or biopsy reports, and recent blood work.</p>
-          <p><strong>Walk-in &amp; booked visits:</strong> Behind Vaijanthi Theatre, Nacharam · <a href="tel:+918125635979">+91 81256 35979</a></p>
+          <p><strong>Walk-in &amp; booked visits:</strong> Behind Vaijanthi Theatre, Nacharam · <a href="tel:+918125635979">+91 81256 35979</a> &middot; <a href="tel:+919948064669">+91 99480 64669</a></p>
         </div>
       </div>
       <div class="mo-pc__visuals frame"></div>
@@ -578,7 +598,7 @@ footer.closing > .wrap {
         </div>
         <ul class="clinic-facts">
           <li><span>Hours</span><span>Monday – Saturday, 10:00 – 18:00</span></li>
-          <li><span>Phone</span><a href="tel:+918125635979">+91 81256 35979</a></li>
+          <li><span>Phone</span><span><a href="tel:+918125635979">+91 81256 35979</a> &middot; <a href="tel:+919948064669">+91 99480 64669</a></span></li>
           <li><span>WhatsApp</span><a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">+91 99480 64669</a></li>
           <li><span>Email</span><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
           <li><span>Registration</span><span>CCH Reg. No. 6266</span></li>
@@ -587,6 +607,7 @@ footer.closing > .wrap {
           <a href="https://maps.app.goo.gl/KHEYUY7SpF3gi3zb8?g_st=ac" target="_blank" rel="noopener noreferrer">Google Maps</a>
           <a href="https://youtube.com/@drrachnatiwari?si=CmtmO2-JAvnq3Rbc" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://facebook.com/dr.rachna41322" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/shri_om_homeoclinic_drachana?knvt=MXBxaXVkNWhyaml5NQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
       <div class="span-6 start-7">
@@ -719,6 +740,7 @@ footer.closing > .wrap {
           <h3>Contact</h3>
           <ul>
             <li><a href="tel:+918125635979">+91 81256 35979</a></li>
+            <li><a href="tel:+919948064669">+91 99480 64669</a></li>
             <li><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
           </ul>
         </div>
@@ -730,10 +752,6 @@ footer.closing > .wrap {
     </div>
   </div>
 </footer>
-
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="#appointment">Request an appointment</a>
-</nav>
 
 <div class="modal" id="detail-modal" hidden aria-hidden="true">
   <div class="modal__backdrop" data-close-modal></div>
