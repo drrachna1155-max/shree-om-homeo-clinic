@@ -187,9 +187,9 @@ footer.closing > .wrap {
 .modal__note { padding: var(--s-3) var(--s-4); border-left: 2px solid var(--accent); background: var(--surface); border-radius: var(--r-sm); font-size: var(--t-small); margin: var(--s-4) 0; }
 .modal__disclaimer { font-size: var(--t-label); color: var(--muted); line-height: 1.55; border-top: 1px solid var(--line); padding-top: var(--s-3); margin-top: var(--s-4); }
 .modal__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
-#specialties .section-head { max-width: 780px; margin-bottom: var(--s-5); display: grid; gap: var(--s-2); }
-#specialties-h { font-size: clamp(20px, 2vw + 10px, 32px); line-height: 1.25; letter-spacing: -0.015em; }
-#specialties-h .muted { display: block; font-family: var(--font-text); font-size: clamp(14px, 0.4vw + 12px, 16px); font-weight: 400; line-height: 1.5; color: var(--muted); margin-top: var(--s-2); letter-spacing: normal; }
+#specialties .section-head, #cases .section-head { max-width: 780px; margin-bottom: var(--s-5); display: grid; gap: var(--s-2); }
+#specialties-h, #cases-h { font-size: clamp(20px, 2vw + 10px, 32px); line-height: 1.25; letter-spacing: -0.015em; }
+#specialties-h .muted, #cases-h .muted { display: block; font-family: var(--font-text); font-size: clamp(14px, 0.4vw + 12px, 16px); font-weight: 400; line-height: 1.5; color: var(--muted); margin-top: var(--s-2); letter-spacing: normal; }
 @media (min-width: 640px) and (max-width: 1023px) {
   main > section:not(.hero, [data-moment="pinned-chapters"]) {
     padding: 28px 0;
@@ -327,9 +327,9 @@ footer.closing > .wrap {
     margin-top: var(--s-2);
   }
 
-  #specialties .section-head { margin-bottom: var(--s-3); }
-  #specialties-h { font-size: clamp(18px, 4.8vw, 22px); line-height: 1.25; }
-  #specialties-h .muted { font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
+  #specialties .section-head, #cases .section-head { margin-bottom: var(--s-3); }
+  #specialties-h, #cases-h { font-size: clamp(18px, 4.8vw, 22px); line-height: 1.25; }
+  #specialties-h .muted, #cases-h .muted { font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
 }
 @media (max-width: 479px) {
   .appt-card .btn-row .btn { width: 100%; justify-content: center; }
@@ -533,7 +533,7 @@ footer.closing > .wrap {
   <section class="section" id="cases" style="--h: 1" aria-labelledby="cases-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="cases-h">Six documented cases. <span class="muted">De-identified summaries from clinic follow-up.</span></h2>
+        <h2 id="cases-h">Patient Case Summaries <span class="muted">Explore six anonymised patient case summaries based on clinical consultations and follow-up observations. These summaries provide insights into individual health concerns, symptoms and supportive care approaches.</span></h2>
       </div>
       <div class="grid">
         <article class="case-card span-4">
