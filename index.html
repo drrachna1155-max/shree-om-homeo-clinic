@@ -153,6 +153,10 @@ footer.closing > .wrap {
 .clinic-links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
 .clinic-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: var(--t-small); font-weight: 500; text-decoration: none; }
 .clinic-links a:hover { border-color: var(--ink); }
+.clinic-map { margin-top: var(--s-4); border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); background: var(--bg); }
+.clinic-map iframe { width: 100%; height: 240px; border: 0; display: block; }
+.clinic-map-link { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; font-size: var(--t-small); font-weight: 500; color: var(--ink); background: var(--bg); border-top: 1px solid var(--line); text-decoration: none; }
+.clinic-map-link:hover { color: var(--accent); background: var(--surface); }
 .appt-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
 @media (min-width: 1024px) {
   #appointment .span-6.start-7 { align-self: center; }
@@ -505,16 +509,16 @@ footer.closing > .wrap {
         </div>
         <ul class="clinic-facts">
           <li><span>Hours</span><span>Monday – Saturday, 10:00 – 18:00</span></li>
-          <li><span>Phone</span><span><a href="tel:+918125635979">+91 81256 35979</a> &middot; <a href="tel:+919948064669">+91 99480 64669</a></span></li>
-          <li><span>WhatsApp</span><a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">+91 99480 64669</a></li>
+          <li><span>Phone</span><span><a href="tel:+918125635979">+91 81256 35979</a> / <a href="tel:+919948064669">+91 99480 64669</a></span></li>
           <li><span>Email</span><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
           <li><span>Registration</span><span>CCH Reg. No. 6266</span></li>
         </ul>
-        <div class="clinic-links" aria-label="Clinic links">
-          <a href="https://maps.app.goo.gl/KHEYUY7SpF3gi3zb8?g_st=ac" target="_blank" rel="noopener noreferrer">Google Maps</a>
-          <a href="https://youtube.com/@drrachnatiwari?si=CmtmO2-JAvnq3Rbc" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href="https://facebook.com/dr.rachna41322" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://www.instagram.com/shri_om_homeoclinic_drachana?knvt=MXBxaXVkNWhyaml5NQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <div class="clinic-map">
+          <iframe src="https://www.google.com/maps?q=Shree+OM+Homeo+Clinic+Raghavendra+Nagar+Nacharam+Hyderabad&output=embed" width="100%" height="240" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Shree OM Homeo Clinic on Google Maps"></iframe>
+          <a class="clinic-map-link" href="https://maps.app.goo.gl/KHEYUY7SpF3gi3zb8?g_st=ac" target="_blank" rel="noopener noreferrer">
+            <span>View on Google Maps</span>
+            <svg class="m-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+          </a>
         </div>
       </div>
       <div class="span-6 start-7">
