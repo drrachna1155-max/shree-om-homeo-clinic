@@ -69,15 +69,14 @@ footer.closing > .wrap {
 .bio-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); width: min(420px, 100%); aspect-ratio: 3 / 4; margin-inline: auto; background: var(--surface); }
 .bio-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 .hero__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); }
-.hero__stats dt { font-size: var(--t-small); color: var(--muted); }
-.hero__stats dd { margin: var(--s-1) 0 0; font-family: var(--font-display); font-size: clamp(20px, 1.5vw, 24px); color: var(--ink); }
+.hero__stats dt { font-size: clamp(11px, 2.6vw, 14px); color: var(--muted); white-space: nowrap; }
+.hero__stats dd { margin: var(--s-1) 0 0; font-family: var(--font-display); font-size: clamp(15px, 3.8vw, 24px); color: var(--ink); white-space: nowrap; }
 .clinic-visit-note { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-3); }
 .clinic-visit-note p { margin: 0; font-size: var(--t-small); color: var(--muted); line-height: 1.55; }
 .clinic-visit-note strong { color: var(--ink); font-weight: 500; }
 .footer__col a { overflow-wrap: anywhere; word-break: break-word; }
 @media (max-width: 639px) {
-  .hero__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); margin-top: var(--s-6); }
-  .hero__stats dd { font-size: clamp(16px, 4.2vw, 22px); }
+  .hero__stats { gap: var(--s-2); margin-top: var(--s-5); padding-top: var(--s-4); }
 }
 [data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--contain > img { object-fit: contain; background: var(--surface); }
 .case-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
