@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="assets/system.css?v=2">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css?v=2">
+<link rel="stylesheet" href="assets/layout/layout.css?v=3">
 <style>
 :root {
   --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
@@ -165,19 +165,20 @@ footer.closing > .wrap {
     min-height: 0 !important;
     padding: calc(var(--nav, 72px) + 24px) 0 28px !important;
   }
-  .hero--split > .wrap {
-    height: auto !important;
-    display: block !important;
-  }
   .hero--split .hero__grid {
     align-items: center !important;
   }
   .hero--split .hero__media {
-    height: auto !important;
-    aspect-ratio: 16 / 10 !important;
+    height: 370px !important;
     max-height: 370px !important;
-    width: 100%;
+    min-height: 0 !important;
+    overflow: hidden !important;
     align-self: center !important;
+  }
+  .hero--split .hero__media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
   }
   .hero--split .ly-float {
     left: var(--s-4);
