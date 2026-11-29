@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All Specialties · Shree OM Homeo Clinic</title>
+<meta name="description" content="Explore all twenty chronic care specialties at Shree OM Homeo Clinic in Nacharam, Hyderabad, led by Dr. Rachana Tiwari, BHMS, MD (Homeo).">
+<link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+<meta name="theme-color" content="#eeecea">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
+  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+}
+.nav__logo { min-width: 0; }
+.nav__logo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav__logo-img { width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--r-sm); object-fit: cover; }
+.nav__menu { padding: var(--s-5) 0; }
+.menu-col { gap: var(--s-1); }
+.menu-col > .t-label { margin-bottom: var(--s-1); }
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.rows--interactive .rows__action { font-size: var(--t-small); font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 1024px) {
+  .rows--two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(10, auto); grid-auto-flow: column; column-gap: var(--gutter); }
+  .rows--two-col > li:first-child { padding-top: var(--s-4); }
+}
+main > section.page-head { height: auto; min-height: 0; padding: calc(var(--nav, 72px) + var(--s-7)) 0 var(--s-5); }
+main > section#all-specialties,
+footer.closing {
+  height: auto;
+  min-height: 0;
+  padding: clamp(48px, 5vw, 72px) 0 calc(clamp(48px, 5vw, 72px) + var(--bar));
+}
+footer.closing > .wrap {
+  height: auto;
+  grid-template-rows: auto auto;
+  row-gap: var(--s-7);
+}
+@media (max-width: 1279px) {
+  main > section.page-head,
+  main > section#all-specialties,
+  footer.closing {
+    height: auto;
+    min-height: 0;
+  }
+}
+.page-head h1 { font-size: var(--ly-h1); line-height: 1.04; letter-spacing: var(--display-tracking-xl, var(--display-tracking)); margin: var(--s-3) 0 var(--s-4); }
+.page-head p.lead { font-size: var(--ly-lead); line-height: 1.5; max-width: 56ch; color: var(--muted); margin: 0; }
+.modal[hidden] { display: none; }
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--s-5); }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(31, 30, 29, 0.56); }
+.modal__dialog { position: relative; z-index: 1; width: min(640px, 100%); max-height: 85svh; overflow-y: auto; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
+.modal__head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); margin-bottom: var(--s-3); }
+.modal__close { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--line); border-radius: var(--r-btn); color: var(--ink); cursor: pointer; }
+.modal__title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); margin: 0 0 var(--s-4); }
+.modal__media { margin: 0 0 var(--s-4); border-radius: var(--r-md); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); max-height: 280px; width: 100%; }
+.modal__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.specialty-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--s-5); }
+.specialty-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.specialty-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31, 30, 29, 0.06); }
+.specialty-card:hover .btn--secondary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.specialty-card__media { aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
+.specialty-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.specialty-card__body { display: flex; flex-direction: column; flex: 1 1 auto; gap: var(--s-2); padding: var(--s-5); }
+.specialty-card__num { font-size: var(--t-label); color: var(--muted); font-weight: 500; }
+.specialty-card__title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.25; margin: 0; color: var(--ink); }
+.specialty-card__desc { font-size: var(--t-small); line-height: 1.5; color: var(--muted); margin: 0 0 var(--s-3); flex: 1 1 auto; }
+.specialty-card__action { align-self: flex-start; }
+.modal__body p { margin: 0 0 var(--s-3); line-height: 1.6; }
+.modal__body h3 { font-family: var(--font-text); font-size: var(--t-body); font-weight: 700; color: var(--ink); margin: var(--s-5) 0 var(--s-2); letter-spacing: 0; text-transform: none; }
+.modal__body ul { list-style: disc outside; margin: 0 0 var(--s-3); padding-left: 1.35rem; display: grid; gap: var(--s-1); }
+.modal__body li { display: list-item; line-height: 1.55; }
+.modal__note { padding: var(--s-3) var(--s-4); border-left: 2px solid var(--accent); background: var(--surface); border-radius: var(--r-sm); font-size: var(--t-small); margin: var(--s-4) 0; }
+.modal__disclaimer { font-size: var(--t-label); color: var(--muted); line-height: 1.55; border-top: 1px solid var(--line); padding-top: var(--s-3); margin-top: var(--s-4); }
+.modal__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+.footer__col a { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 639px) {
+  .nav__actions { display: none; }
+  .nav__logo { font-size: 16px; gap: 8px; max-width: calc(100% - 56px); }
+  .nav__logo-img { width: 26px; height: 26px; }
+  .footer__col { grid-column: 1 / -1; }
+  .btn--xl.btn--wide { white-space: normal; text-align: center; height: auto; min-height: 48px; padding: 12px 18px; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html">
+      <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+      <span>Shree OM Homeo Clinic</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="specialties.html" aria-current="page">Specialties <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Systemic &amp; Nerve</p>
+              <a href="specialty.html?id=1">Nerve &amp; spine<span>Syrinx, fibromyalgia, sciatica</span></a>
+              <a href="specialty.html?id=4">Autoimmune &amp; joints<span>Rheumatoid arthritis, mobility</span></a>
+              <a href="specialty.html?id=10">Neurology &amp; sleep<span>Epilepsy, anxiety, sleep</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Organ &amp; Oncology</p>
+              <a href="specialty.html?id=3">Kidney disorders<span>FSGS, proteinuria, nephrotic care</span></a>
+              <a href="specialty.html?id=5">Gynecology &amp; breast<span>Cysts, fibroids, supportive care</span></a>
+              <a href="specialty.html?id=9">Cardio-metabolic<span>Hypertension, diabetes, cholesterol</span></a>
+              <a href="specialties.html">All specialties<span>Browse complete chronic care directory</span></a>
+            </div>
+            <div class="menu-col span-3 start-10">
+              <p class="t-label">Consultations</p>
+              <a href="index.html#appointment">Book an appointment<span>Mon – Sat, 10:00 – 18:00</span></a>
+              <a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">WhatsApp clinic<span>+91 99480 64669</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="index.html#clinic">Clinic</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#biography">Physician</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#cases">Cases</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#appointment">Request an appointment</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <a class="t-small muted" href="index.html#specialties">&larr; Back to home</a>
+      <h1>All chronic care specialties</h1>
+      <p class="lead">Individualised homeopathic consultations with Dr. Rachana Tiwari, BHMS, MD (Homeo), alongside your medical history and investigation reports. Select any area to read the full approach and medical disclaimer.</p>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="all-specialties" style="--h: 1" aria-labelledby="all-specialties-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="all-specialties-h">Twenty chronic care areas. <span class="muted">Select any specialty to read our consultation approach.</span></h2>
+      </div>
+      <div class="specialty-grid">
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/01-nerve-spine.webp" alt="Nerve and Spine Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 01</span>
+            <h3 class="specialty-card__title">Nerve &amp; Spine Disorders</h3>
+            <p class="specialty-card__desc">Syringomyelia, fibromyalgia, chronic muscle pain, sciatica, migraine</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=1">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/02-skin-tumors.webp" alt="Skin Tumors and Chronic Skin Diseases illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 02</span>
+            <h3 class="specialty-card__title">Skin Tumors &amp; Chronic Skin Diseases</h3>
+            <p class="specialty-card__desc">Lipoma, fibroma, neurofibromatosis, psoriasis, eczema, vitiligo</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=2">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/03-kidney-nephrology.webp" alt="Kidney and Nephrology Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 03</span>
+            <h3 class="specialty-card__title">Kidney &amp; Nephrology Disorders</h3>
+            <p class="specialty-card__desc">FSGS, proteinuria, nephrotic syndrome, chronic kidney concerns</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=3">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/04-autoimmune-joint.webp" alt="Autoimmune and Joint Diseases illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 04</span>
+            <h3 class="specialty-card__title">Autoimmune &amp; Joint Diseases</h3>
+            <p class="specialty-card__desc">Rheumatoid arthritis, chronic joint stiffness, degenerative joints</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=4">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/05-gynecology-breast.svg" alt="Advanced Gynecology and Breast Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 05</span>
+            <h3 class="specialty-card__title">Advanced Gynecology &amp; Breast Disorders</h3>
+            <p class="specialty-card__desc">Breast cysts, fibroadenoma, uterine fibroids, benign breast lumps</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=5">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/06-female-oncology.webp" alt="Female Oncological Support illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 06</span>
+            <h3 class="specialty-card__title">Female Oncological Support</h3>
+            <p class="specialty-card__desc">Breast and cervical cancer supportive care, treatment-related discomfort</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=6">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/07-ophthalmology-vision.webp" alt="Chronic Ophthalmology and Vision Care illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 07</span>
+            <h3 class="specialty-card__title">Chronic Ophthalmology &amp; Vision Care</h3>
+            <p class="specialty-card__desc">Amblyopia, low vision, retinal detachment, diabetic retinopathy support</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=7">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/08-cancer-pain-palliative.webp" alt="Cancer Pain Management and Palliative Support illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 08</span>
+            <h3 class="specialty-card__title">Cancer Pain Management &amp; Palliative Support</h3>
+            <p class="specialty-card__desc">Cancer-related pain, quality-of-life concerns, caregiver support</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=8">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/09-heart-cardio-metabolic.webp" alt="Heart and Cardio-Metabolic Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 09</span>
+            <h3 class="specialty-card__title">Heart &amp; Cardio-Metabolic Disorders</h3>
+            <p class="specialty-card__desc">Hypertension, type 2 diabetes, high cholesterol, metabolic health</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=9">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/10-neurology-mental-health.svg" alt="Neurological and Mental Health Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 10</span>
+            <h3 class="specialty-card__title">Neurological &amp; Mental Health Disorders</h3>
+            <p class="specialty-card__desc">Epilepsy, Parkinson's, anxiety, depression, ASD, sleep disorders</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=10">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/11-respiratory-pulmonary.webp" alt="Chronic Respiratory and Pulmonary Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 11</span>
+            <h3 class="specialty-card__title">Chronic Respiratory &amp; Pulmonary Disorders</h3>
+            <p class="specialty-card__desc">Pulmonary fibrosis, allergic asthma, chronic congestion, pulmonary embolism history</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=11">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/12-gastrointestinal-liver.webp" alt="Gastrointestinal and Liver Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 12</span>
+            <h3 class="specialty-card__title">Gastrointestinal &amp; Liver Disorders</h3>
+            <p class="specialty-card__desc">Fatty liver, IBS, chronic gastritis, peptic ulcers, ulcerative colitis</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=12">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/13-endocrine-metabolic.svg" alt="Endocrine and Metabolic Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 13</span>
+            <h3 class="specialty-card__title">Endocrine &amp; Metabolic Disorders</h3>
+            <p class="specialty-card__desc">Hypothyroidism, hyperthyroidism, PCOD/PCOS, insulin resistance, pre-diabetes</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=13">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/14-gallbladder-pancreatic.webp" alt="Gallbladder and Pancreatic Diseases illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 14</span>
+            <h3 class="specialty-card__title">Gallbladder &amp; Pancreatic Diseases</h3>
+            <p class="specialty-card__desc">Gallbladder stones (cholelithiasis), chronic pancreatitis, digestive concerns</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=14">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/15-hair-scalp.svg" alt="Hair and Scalp Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 15</span>
+            <h3 class="specialty-card__title">Hair &amp; Scalp Disorders</h3>
+            <p class="specialty-card__desc">Alopecia areata, male and female pattern hair loss, seborrheic dermatitis</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=15">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/16-pediatric-child-health.webp" alt="Pediatric and Child Health Disorders illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 16</span>
+            <h3 class="specialty-card__title">Pediatric &amp; Child Health Disorders</h3>
+            <p class="specialty-card__desc">Recurrent tonsillitis, adenoids, bed-wetting, ADHD, sleep and behavioral concerns</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=16">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/17-male-reproductive-urinary.webp" alt="Male Reproductive and Urinary Health illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 17</span>
+            <h3 class="specialty-card__title">Male Reproductive &amp; Urinary Health</h3>
+            <p class="specialty-card__desc">BPH, prostate urinary symptoms, varicocele, hydrocele, low sperm count</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=17">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/18-ent-allergies.svg" alt="ENT and Chronic Allergies illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 18</span>
+            <h3 class="specialty-card__title">ENT &amp; Chronic Allergies</h3>
+            <p class="specialty-card__desc">Chronic sinusitis, DNS-related concerns, chronic tinnitus, seasonal allergies</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=18">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/19-rehabilitation-geriatric.svg" alt="Rehabilitation and Geriatric Care illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 19</span>
+            <h3 class="specialty-card__title">Rehabilitation &amp; Geriatric Care</h3>
+            <p class="specialty-card__desc">Osteoporosis, age-related joint concerns, memory concerns, chronic fatigue</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=19">Read approach</a>
+          </div>
+        </article>
+        <article class="specialty-card">
+          <div class="specialty-card__media"><img src="assets/img/specialties/20-lifestyle-addiction.svg" alt="Lifestyle and Addiction Support illustration" width="800" height="600"></div>
+          <div class="specialty-card__body">
+            <span class="specialty-card__num">Specialty 20</span>
+            <h3 class="specialty-card__title">Lifestyle &amp; Addiction Support</h3>
+            <p class="specialty-card__desc">Chronic insomnia, weight management, tobacco and alcohol de-addiction support</p>
+            <a class="btn btn--secondary specialty-card__action" href="specialty.html?id=20">Read approach</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-label="Clinic footer">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html">
+            <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+            <span>Shree OM Homeo Clinic</span>
+          </a>
+          <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam, Hyderabad.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Clinic</h3>
+          <ul>
+            <li><a href="specialties.html">All specialties</a></li>
+            <li><a href="index.html#clinic">Inside the clinic</a></li>
+            <li><a href="index.html#biography">Dr. Rachana Tiwari</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Outcomes</h3>
+          <ul>
+            <li><a href="index.html#cases">Case summaries</a></li>
+            <li><a href="index.html#appointment">Request an appointment</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Hours</h3>
+          <ul>
+            <li>Mon – Sat: 10:00 – 18:00</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+918125635979">+91 81256 35979</a></li>
+            <li><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Shree OM Homeo Clinic &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="index.html#appointment">Request an appointment</a>
+</nav>
+
+<div class="modal" id="detail-modal" hidden aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__head">
+      <p class="t-label muted" id="modal-eyebrow"></p>
+      <button class="modal__close" type="button" aria-label="Close dialog" data-close-modal>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <h2 class="modal__title" id="modal-title"></h2>
+    <div class="modal__body" id="modal-body"></div>
+    <div class="modal__foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

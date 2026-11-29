@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shree OM Homeo Clinic: chronic disease care in Nacharam, Hyderabad</title>
+<meta name="description" content="Consult Dr. Rachana Tiwari, BHMS, MD (Homeo), for chronic nerve, skin, kidney, autoimmune, and metabolic conditions in Nacharam, Hyderabad.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shree OM Homeo Clinic: chronic disease care in Nacharam, Hyderabad">
+<meta property="og:description" content="Individualised homeopathic care across twenty chronic disease areas. Monday to Saturday, 10:00 to 18:00.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+<meta name="theme-color" content="#eeecea">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
+  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+}
+main > section:not(.hero, [data-moment="pinned-chapters"]),
+footer.closing {
+  height: auto;
+  min-height: 0;
+  padding: clamp(56px, 6vw, 88px) 0 calc(clamp(56px, 6vw, 88px) + var(--bar));
+}
+footer.closing > .wrap {
+  height: auto;
+  grid-template-rows: auto auto;
+  row-gap: var(--s-7);
+}
+@media (max-width: 1279px) {
+  main > section:not(.hero, [data-moment="pinned-chapters"]),
+  footer.closing {
+    height: auto;
+    min-height: 0;
+  }
+}
+.nav__logo { min-width: 0; }
+.nav__logo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav__logo-img { width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--r-sm); object-fit: cover; }
+.nav__menu { padding: var(--s-5) 0; }
+.menu-col { gap: var(--s-1); }
+.menu-col > .t-label { margin-bottom: var(--s-1); }
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.rows--interactive .rows__action { font-size: var(--t-small); font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+.rows > li { transition: background-color 150ms ease, padding-inline 150ms ease; border-radius: var(--r-sm); }
+.rows > li:hover { background: var(--bg); padding-inline: var(--s-3); }
+.rows > li:hover .rows__action { color: var(--accent); }
+@media (min-width: 1024px) {
+  .rows--two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: var(--gutter); }
+  .rows--two-col > li:first-child { padding-top: var(--s-4); }
+}
+.bio-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); width: min(420px, 100%); aspect-ratio: 3 / 4; margin-inline: auto; background: var(--surface); }
+.bio-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.hero__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.hero__stats dt { font-size: var(--t-small); color: var(--muted); }
+.hero__stats dd { margin: var(--s-1) 0 0; font-family: var(--font-display); font-size: clamp(20px, 1.5vw, 24px); color: var(--ink); }
+.clinic-visit-note { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-3); }
+.clinic-visit-note p { margin: 0; font-size: var(--t-small); color: var(--muted); line-height: 1.55; }
+.clinic-visit-note strong { color: var(--ink); font-weight: 500; }
+.footer__col a { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 639px) {
+  .hero__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-6); }
+  .hero__stats dd { font-size: clamp(18px, 4.5vw, 22px); }
+}
+[data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--contain > img { object-fit: contain; background: var(--surface); }
+.case-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.case-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31, 30, 29, 0.06); }
+.case-card:hover .btn--secondary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.case-card__meta { font-size: var(--t-label); color: var(--muted); font-weight: 500; }
+.case-card h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); line-height: 1.2; margin: 0; }
+.case-card p { font-size: var(--t-body); line-height: 1.55; margin: 0; color: var(--ink); }
+.clinic-facts { margin: var(--s-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.clinic-facts li { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); font-size: var(--t-body); transition: background-color 150ms ease, padding-inline 150ms ease; border-radius: var(--r-sm); }
+.clinic-facts li:hover { background: var(--bg); padding-inline: var(--s-3); }
+.clinic-facts li span:first-child { color: var(--muted); }
+.clinic-facts li span:last-child, .clinic-facts li a { font-weight: 500; color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+.clinic-facts li a:hover { color: var(--accent); text-decoration: underline; }
+.clinic-links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+.clinic-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: var(--t-small); font-weight: 500; text-decoration: none; }
+.clinic-links a:hover { border-color: var(--ink); }
+.appt-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
+@media (min-width: 1024px) {
+  #appointment .span-6.start-7 { align-self: center; }
+}
+.appt-card__head { margin: 0 0 var(--s-5); }
+.appt-card__head h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); margin: 0 0 var(--s-1); }
+.appt-card__head p { margin: 0; font-size: var(--t-small); color: var(--muted); }
+.form .field { align-content: start; }
+.cselect { position: relative; }
+.cselect__btn { width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.4 var(--font-text); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); text-align: left; cursor: pointer; }
+.cselect__btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cselect__btn svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--muted); transition: transform 150ms ease; }
+.cselect.is-open .cselect__btn svg { transform: rotate(180deg); }
+.cselect__list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20; max-height: 240px; overflow-y: auto; margin: 0; padding: var(--s-1); list-style: none; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-sm); box-shadow: 0 10px 28px rgba(31, 30, 29, 0.12); }
+.cselect__list[hidden] { display: none; }
+.cselect__opt { padding: 9px var(--s-3); border-radius: calc(var(--r-sm) - 2px); font-size: var(--t-small); line-height: 1.4; color: var(--ink); cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+.cselect__opt[aria-selected="true"] { background: var(--surface); font-weight: 600; }
+.cselect__opt:hover { background: var(--accent); color: var(--accent-ink); }
+.case-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 10; background: var(--surface); margin-bottom: var(--s-5); max-width: 520px; }
+.case-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.visit-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 4 / 3; background: var(--surface); margin-top: var(--s-5); }
+.visit-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.modal[hidden] { display: none; }
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: var(--s-5); }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(31, 30, 29, 0.56); }
+.modal__dialog { position: relative; z-index: 1; width: min(640px, 100%); max-height: 85svh; overflow-y: auto; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
+.modal__head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); margin-bottom: var(--s-3); }
+.modal__close { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--line); border-radius: var(--r-btn); color: var(--ink); cursor: pointer; }
+.modal__title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); margin: 0 0 var(--s-4); }
+.modal__media { margin: 0 0 var(--s-4); border-radius: var(--r-md); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); max-height: 280px; width: 100%; }
+.modal__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modal__media--case { aspect-ratio: auto; background: #ffffff; border: 1px solid var(--line); max-height: 360px; }
+.modal__media--case img { height: auto; max-height: 360px; object-fit: contain; }
+.modal__body p { margin: 0 0 var(--s-3); line-height: 1.6; }
+.modal__body h3 { font-family: var(--font-text); font-size: var(--t-body); font-weight: 700; color: var(--ink); margin: var(--s-5) 0 var(--s-2); letter-spacing: 0; text-transform: none; }
+.modal__body ul { list-style: disc outside; margin: 0 0 var(--s-3); padding-left: 1.35rem; display: grid; gap: var(--s-1); }
+.modal__body li { display: list-item; line-height: 1.55; }
+.modal__note { padding: var(--s-3) var(--s-4); border-left: 2px solid var(--accent); background: var(--surface); border-radius: var(--r-sm); font-size: var(--t-small); margin: var(--s-4) 0; }
+.modal__disclaimer { font-size: var(--t-label); color: var(--muted); line-height: 1.55; border-top: 1px solid var(--line); padding-top: var(--s-3); margin-top: var(--s-4); }
+.modal__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+@media (max-width: 1023px) {
+  .bio-photo { margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  .hero--split { height: auto; min-height: max(100lvh, 860px); }
+  .hero--split .hero__media { min-height: 320px; }
+  .nav__actions { display: none; }
+  .nav__logo { font-size: 16px; gap: 8px; max-width: calc(100% - 56px); }
+  .nav__logo-img { width: 26px; height: 26px; }
+  .footer__col { grid-column: 1 / -1; }
+  .btn--xl.btn--wide { white-space: normal; text-align: center; height: auto; min-height: 48px; padding: 12px 18px; }
+  .clinic-facts li { flex-direction: column; gap: var(--s-1); }
+  .clinic-facts li span:last-child, .clinic-facts li a { text-align: left; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-mega, close close-type, footer footer-columns, rhythm surface-pairs, buttons arrow, mark client-logo, palette three-stones, type source-serif
+     moments: pinned-chapters (#clinic) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">
+      <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+      <span>Shree OM Homeo Clinic</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="specialties.html">Specialties <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Systemic &amp; Nerve</p>
+              <a href="specialty.html?id=1">Nerve &amp; spine<span>Syrinx, fibromyalgia, sciatica</span></a>
+              <a href="specialty.html?id=4">Autoimmune &amp; joints<span>Rheumatoid arthritis, mobility</span></a>
+              <a href="specialty.html?id=10">Neurology &amp; sleep<span>Epilepsy, anxiety, sleep</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Organ &amp; Oncology</p>
+              <a href="specialty.html?id=3">Kidney disorders<span>FSGS, proteinuria, nephrotic care</span></a>
+              <a href="specialty.html?id=5">Gynecology &amp; breast<span>Cysts, fibroids, supportive care</span></a>
+              <a href="specialty.html?id=9">Cardio-metabolic<span>Hypertension, diabetes, cholesterol</span></a>
+              <a href="specialties.html">All specialties<span>Browse complete chronic care directory</span></a>
+            </div>
+            <div class="menu-col span-3 start-10">
+              <p class="t-label">Consultations</p>
+              <a href="#appointment">Book an appointment<span>Mon – Sat, 10:00 – 18:00</span></a>
+              <a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">WhatsApp clinic<span>+91 99480 64669</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#clinic">Clinic</a></div>
+      <div class="nav__item"><a class="nav__link" href="#biography">Physician</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cases">Cases</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#appointment">Request an appointment</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: split -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>CCH Reg. No. 6266 · Nacharam, Hyderabad</p>
+          <h1 id="hero-h">Homeopathic care for chronic conditions</h1>
+          <p class="hero__lead">Dr. Rachana Tiwari, BHMS, MD (Homeo), consults in Nacharam Monday to Saturday, 10:00 to 18:00. Over 15 years of practice across twenty chronic care areas.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#appointment">Request an appointment<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#specialties">See specialties</a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Clinical practice</dt><dd>15+ years</dd></div>
+            <div><dt>Patients consulted</dt><dd>10,000+</dd></div>
+            <div><dt>Chronic care areas</dt><dd>All specialties</dd></div>
+          </dl>
+        </div>
+        <div class="hero__media span-6 start-7">
+          <img src="assets/img/clinic-consultation-room.webp" alt="Dr. Rachana Tiwari reviewing patient records during a consultation at Shree OM Homeo Clinic" style="--ly-pos: 50% 45%" fetchpriority="high" data-source="client" data-subject="consultation room">
+          <div class="ly-float">
+            <div class="ly-float__row"><span class="ly-live">Mon – Sat</span><span>10:00 – 18:00</span></div>
+            <div class="ly-float__title">Raghavendra Nagar, Nacharam</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES: 10 featured areas on home, link to all 20 on specialties.html -->
+  <section class="section ground-surface" id="specialties" style="--h: 1" aria-labelledby="specialties-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="specialties-h">Twenty chronic care areas. <span class="muted">Individualised prescribing alongside your medical reports.</span></h2>
+      </div>
+      <ul class="rows rows--interactive rows--two-col">
+        <li>
+          <span class="rows__name">01. Nerve &amp; Spine Disorders<small>Syringomyelia, fibromyalgia, chronic muscle pain, sciatica, migraine</small></span>
+          <a class="rows__action" href="specialty.html?id=1">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">02. Skin Tumors &amp; Chronic Skin Diseases<small>Lipoma, fibroma, neurofibromatosis, psoriasis, eczema, vitiligo</small></span>
+          <a class="rows__action" href="specialty.html?id=2">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">03. Kidney &amp; Nephrology Disorders<small>FSGS, proteinuria, nephrotic syndrome, chronic kidney concerns</small></span>
+          <a class="rows__action" href="specialty.html?id=3">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">04. Autoimmune &amp; Joint Diseases<small>Rheumatoid arthritis, chronic joint stiffness, degenerative joints</small></span>
+          <a class="rows__action" href="specialty.html?id=4">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">05. Advanced Gynecology &amp; Breast Disorders<small>Breast cysts, fibroadenoma, uterine fibroids, benign breast lumps</small></span>
+          <a class="rows__action" href="specialty.html?id=5">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">06. Female Oncological Support<small>Breast and cervical cancer supportive care, treatment-related discomfort</small></span>
+          <a class="rows__action" href="specialty.html?id=6">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">07. Chronic Ophthalmology &amp; Vision Care<small>Amblyopia, low vision, retinal detachment, diabetic retinopathy support</small></span>
+          <a class="rows__action" href="specialty.html?id=7">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">08. Cancer Pain Management &amp; Palliative Support<small>Cancer-related pain, quality-of-life concerns, caregiver support</small></span>
+          <a class="rows__action" href="specialty.html?id=8">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">09. Heart &amp; Cardio-Metabolic Disorders<small>Hypertension, type 2 diabetes, high cholesterol, metabolic health</small></span>
+          <a class="rows__action" href="specialty.html?id=9">Read approach</a>
+        </li>
+        <li>
+          <span class="rows__name">10. Neurological &amp; Mental Health Disorders<small>Epilepsy, Parkinson's, anxiety, depression, ASD, sleep disorders</small></span>
+          <a class="rows__action" href="specialty.html?id=10">Read approach</a>
+        </li>
+      </ul>
+      <div class="btn-row" style="margin-top: var(--s-6); justify-content: flex-end;">
+        <a class="btn btn--secondary" href="specialties.html">View all specialties<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PINNED CHAPTERS: dealt moment showing the real clinic spaces at 628px frame width -->
+  <section class="section" id="clinic" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="clinic-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="clinic-h">Inside the Nacharam clinic</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Clinic reception and intake</h3>
+            <p>Prior prescriptions, MRI or CT scans, blood work, and biopsy reports are logged before you enter the consultation room.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/clinic-waiting-reception.webp" alt="Patients seated in the waiting room beside the reception desk at Shree OM Homeo Clinic" width="866" height="650" data-source="client" data-subject="waiting room"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Clinic consultation room</h3>
+            <p>Consultations review symptom progression, sleep, digestion, emotional health, and family history in full.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/consultation-session.webp" alt="Dr. Rachana Tiwari speaking with a patient across her consultation desk" width="866" height="650" data-source="client" data-subject="patient consultation"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Raghavendra Nagar, Nacharam</h3>
+            <p>Behind Vaijanthi Theatre in Nacharam, Hyderabad, open Monday to Saturday from 10:00 to 18:00.</p>
+            <figure class="mo-pc__visual mo-pc__visual--contain"><img src="assets/img/clinic-exterior-sign.webp" alt="Exterior signboard of Shree OM Homeo Clinic in Raghavendra Nagar, Nacharam" width="767" height="1024" data-source="client" data-subject="clinic signboard"></figure>
+          </li>
+        </ol>
+        <div class="clinic-visit-note">
+          <p><strong>What to bring:</strong> Prior prescriptions, MRI or CT scans, ultrasound or biopsy reports, and recent blood work.</p>
+          <p><strong>Walk-in &amp; booked visits:</strong> Behind Vaijanthi Theatre, Nacharam · <a href="tel:+918125635979">+91 81256 35979</a></p>
+        </div>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- BIOGRAPHY: split text left, portrait right -->
+  <section class="section ground-surface" id="biography" style="--h: 1" aria-labelledby="biography-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="biography-h">Dr. Rachana Tiwari, BHMS, MD (Homeo)</h2>
+          <p>Consultant Homeopath and Chronic Disease Specialist with 15+ years of clinical experience and 10,000+ patients consulted.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Qualifications<small>BHMS (2013), MD (Homoeopathy), PG-CGO, PG-CCH, PG-CSD</small></span><span class="rows__value">Reg. 6266</span></li>
+          <li><span class="rows__name">Investigation review<small>MRI, CT scans, blood panels, and biopsy reports</small></span><span class="rows__value">Included</span></li>
+          <li><span class="rows__name">Treatment plan<small>Constitutional remedies alongside ongoing medical care</small></span><span class="rows__value">Individualised</span></li>
+          <li><span class="rows__name">Follow-up<small>Dietary guidance and regular progress tracking</small></span><span class="rows__value">Scheduled</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="bio-photo">
+          <img src="assets/img/dr-rachana-tiwari.jpg" alt="Portrait of Dr. Rachana Tiwari at her desk in Shree OM Homeo Clinic" loading="lazy" data-source="client" data-subject="Dr. Rachana Tiwari">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES: 3-column calm section with clinic photo -->
+  <section class="section" id="cases" style="--h: 1" aria-labelledby="cases-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cases-h">Six documented cases. <span class="muted">De-identified summaries from clinic follow-up.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="case-card span-4">
+          <div>
+            <p class="case-card__meta">Respiratory · Male, 58 years</p>
+            <h3>Pulmonary Fibrosis (Lung Fibrosis)</h3>
+            <p>Persistent cough, breathlessness, and reduced exercise tolerance. Individualized supportive care alongside prescribed respiratory treatment.</p>
+          </div>
+          <a class="btn btn--secondary" href="case.html?id=1">Read case summary</a>
+        </article>
+        <article class="case-card span-4">
+          <div>
+            <p class="case-card__meta">Nerve &amp; Muscle · Female, 42 years</p>
+            <h3>Fibromyalgia</h3>
+            <p>Widespread body pain, fatigue, disturbed sleep and muscle tenderness. Individualized supportive care and symptom management.</p>
+          </div>
+          <a class="btn btn--secondary" href="case.html?id=2">Read case summary</a>
+        </article>
+        <article class="case-card span-4">
+          <div>
+            <p class="case-card__meta">ENT &amp; Allergies · Male, 29 years</p>
+            <h3>Chronic Allergic Rhinitis</h3>
+            <p>Frequent sneezing, nasal congestion, watery nose and pollen sensitivity. Individualized supportive care and identification of allergy triggers.</p>
+          </div>
+          <a class="btn btn--secondary" href="case.html?id=3">Read case summary</a>
+        </article>
+      </div>
+      <div class="btn-row" style="margin-top: var(--s-5); justify-content: flex-end;">
+        <a class="btn btn--secondary" href="cases.html">Read all cases<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="t-small" style="margin-top: var(--s-4);">Outcomes vary by patient, condition, and duration of care. Summaries are de-identified to protect patient privacy.</p>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT & LOCATION -->
+  <section class="section ground-surface" id="appointment" style="--h: 1" aria-labelledby="appointment-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="appointment-h">Visit or request an appointment</h2>
+          <p>Raghavendra Nagar, Nacharam, Hyderabad (behind Vaijanthi Theatre).</p>
+        </div>
+        <ul class="clinic-facts">
+          <li><span>Hours</span><span>Monday – Saturday, 10:00 – 18:00</span></li>
+          <li><span>Phone</span><a href="tel:+918125635979">+91 81256 35979</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">+91 99480 64669</a></li>
+          <li><span>Email</span><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
+          <li><span>Registration</span><span>CCH Reg. No. 6266</span></li>
+        </ul>
+        <div class="clinic-links" aria-label="Clinic links">
+          <a href="https://maps.app.goo.gl/KHEYUY7SpF3gi3zb8?g_st=ac" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a href="https://youtube.com/@drrachnatiwari?si=CmtmO2-JAvnq3Rbc" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://facebook.com/dr.rachna41322" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <div class="appt-card">
+          <div class="appt-card__head">
+            <h3>Request a consultation</h3>
+            <p>Both you and the clinic will receive an email confirmation, or message us on WhatsApp.</p>
+          </div>
+          <form class="form" id="appointment-form" action="https://formsubmit.co/drrachna1155@gmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/drrachna1155@gmail.com" data-sending="Sending booking request..." data-sent="Appointment request sent. Confirmation has been emailed to you and Dr. Rachana Tiwari." novalidate>
+            <input type="hidden" name="_subject" value="New Appointment Request · Shree OM Homeo Clinic">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_autoresponse" value="Thank you for requesting an appointment at Shree OM Homeo Clinic, Nacharam. We have received your details and will confirm your consultation slot shortly. For urgent queries, WhatsApp +91 99480 64669 or call +91 81256 35979.">
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input id="f-name" name="fullName" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write your full name.</p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone number</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="f-phone-err">
+              <p class="field__error" id="f-phone-err" hidden>Write a 10-digit phone number.</p>
+            </div>
+            <div class="field field--full">
+              <label for="f-email">Email address</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Write a valid email address for confirmation.</p>
+            </div>
+            <div class="field">
+              <label for="f-date">Preferred date</label>
+              <input id="f-date" name="preferredDate" type="date" required aria-describedby="f-date-err">
+              <p class="field__error" id="f-date-err" hidden>Choose a preferred consultation date.</p>
+            </div>
+            <div class="field">
+              <label for="f-time">Preferred time (Mon – Sat)</label>
+              <select id="f-time" name="preferredTime">
+                <option value="10:00">10:00 AM</option>
+                <option value="10:30">10:30 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="11:30">11:30 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="12:30">12:30 PM</option>
+                <option value="14:00">02:00 PM</option>
+                <option value="14:30">02:30 PM</option>
+                <option value="15:00">03:00 PM</option>
+                <option value="15:30">03:30 PM</option>
+                <option value="16:00">04:00 PM</option>
+                <option value="16:30">04:30 PM</option>
+                <option value="17:00">05:00 PM</option>
+                <option value="17:30">05:30 PM</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-concern">Area of concern</label>
+              <select id="f-concern" name="concern">
+                <option value="Other / not sure">Other / not sure</option>
+                <option value="Nerve &amp; Spine Disorders">01. Nerve &amp; Spine Disorders</option>
+                <option value="Skin Tumors &amp; Chronic Skin Diseases">02. Skin Tumors &amp; Chronic Skin Diseases</option>
+                <option value="Kidney &amp; Nephrology Disorders">03. Kidney &amp; Nephrology Disorders</option>
+                <option value="Autoimmune &amp; Joint Diseases">04. Autoimmune &amp; Joint Diseases</option>
+                <option value="Advanced Gynecology &amp; Breast Disorders">05. Advanced Gynecology &amp; Breast Disorders</option>
+                <option value="Female Oncological Support">06. Female Oncological Support</option>
+                <option value="Chronic Ophthalmology &amp; Vision Care">07. Chronic Ophthalmology &amp; Vision Care</option>
+                <option value="Cancer Pain Management &amp; Palliative Support">08. Cancer Pain Management &amp; Palliative Support</option>
+                <option value="Heart &amp; Cardio-Metabolic Disorders">09. Heart &amp; Cardio-Metabolic Disorders</option>
+                <option value="Neurological &amp; Mental Health Disorders">10. Neurological &amp; Mental Health Disorders</option>
+                <option value="Chronic Respiratory &amp; Pulmonary Disorders">11. Chronic Respiratory &amp; Pulmonary Disorders</option>
+                <option value="Gastrointestinal &amp; Liver Disorders">12. Gastrointestinal &amp; Liver Disorders</option>
+                <option value="Endocrine &amp; Metabolic Disorders">13. Endocrine &amp; Metabolic Disorders</option>
+                <option value="Gallbladder &amp; Pancreatic Diseases">14. Gallbladder &amp; Pancreatic Diseases</option>
+                <option value="Hair &amp; Scalp Disorders">15. Hair &amp; Scalp Disorders</option>
+                <option value="Pediatric &amp; Child Health Disorders">16. Pediatric &amp; Child Health Disorders</option>
+                <option value="Male Reproductive &amp; Urinary Health">17. Male Reproductive &amp; Urinary Health</option>
+                <option value="ENT &amp; Chronic Allergies">18. ENT &amp; Chronic Allergies</option>
+                <option value="Rehabilitation &amp; Geriatric Care">19. Rehabilitation &amp; Geriatric Care</option>
+                <option value="Lifestyle &amp; Addiction Support">20. Lifestyle &amp; Addiction Support</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-reason">Reason for visit</label>
+              <textarea id="f-reason" name="reason" rows="3" required aria-describedby="f-reason-err"></textarea>
+              <p class="field__error" id="f-reason-err" hidden>Describe the condition or reports you are bringing.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Request an appointment</button>
+              <a class="btn btn--secondary" href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+            </div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-label="Clinic footer">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">
+            <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+            <span>Shree OM Homeo Clinic</span>
+          </a>
+          <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam, Hyderabad.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Clinic</h3>
+          <ul>
+            <li><a href="#specialties">Specialties</a></li>
+            <li><a href="#clinic">Inside the clinic</a></li>
+            <li><a href="#biography">Dr. Rachana Tiwari</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Outcomes</h3>
+          <ul>
+            <li><a href="#cases">Case summaries</a></li>
+            <li><a href="#appointment">Request an appointment</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Hours</h3>
+          <ul>
+            <li>Mon – Sat: 10:00 – 18:00</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+918125635979">+91 81256 35979</a></li>
+            <li><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Shree OM Homeo Clinic &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#appointment">Request an appointment</a>
+</nav>
+
+<div class="modal" id="detail-modal" hidden aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__head">
+      <p class="t-label muted" id="modal-eyebrow"></p>
+      <button class="modal__close" type="button" aria-label="Close dialog" data-close-modal>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <h2 class="modal__title" id="modal-title"></h2>
+    <div class="modal__body" id="modal-body"></div>
+    <div class="modal__foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>

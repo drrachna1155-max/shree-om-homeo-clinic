@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Six Documented Cases · Shree OM Homeo Clinic</title>
+  <meta name="description"
+    content="De-identified chronic disease follow-up case summaries from Shree OM Homeo Clinic in Nacharam, Hyderabad.">
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+  <meta name="theme-color" content="#eeecea">
+  <meta name="site-kind" content="other">
+  <meta name="page-type" content="service">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <style>
+    :root {
+      --p-bg: #eeecea;
+      --p-surface: #e4e1dd;
+      --p-ink: #333231;
+      --p-muted: #625f5b;
+      --p-accent: #5c6b54;
+      --p-accent-ink: #ffffff;
+      --p-action: #5c6b54;
+      --p-action-ink: #ffffff;
+      --p-inv-bg: #333231;
+      --p-inv-surface: #3e3d3c;
+      --p-inv-ink: #eeecea;
+      --p-inv-muted: #adaba9;
+      --p-inv-accent: #eeecea;
+      --p-inv-accent-ink: #333231;
+      --p-inv-action: #eeecea;
+      --p-inv-action-ink: #333231;
+      --font-display: "Source Serif 4", Georgia, serif;
+      --font-text: "Libre Franklin", system-ui, sans-serif;
+      --display-weight: 400;
+      --display-tracking: -0.02em;
+      --display-tracking-xl: -0.026em;
+    }
+
+    main>section.page-head {
+      height: auto;
+      min-height: 0;
+      padding: calc(var(--nav, 72px) + var(--s-7)) 0 var(--s-5);
+    }
+
+    main>section#all-cases,
+    footer.closing {
+      height: auto;
+      min-height: 0;
+      padding: clamp(48px, 5vw, 72px) 0 calc(clamp(48px, 5vw, 72px) + var(--bar));
+    }
+
+    footer.closing>.wrap {
+      height: auto;
+      grid-template-rows: auto auto;
+      row-gap: var(--s-7);
+    }
+
+    @media (max-width: 1279px) {
+
+      main>section.page-head,
+      main>section#all-cases,
+      footer.closing {
+        height: auto;
+        min-height: 0;
+      }
+    }
+
+    .nav__logo {
+      min-width: 0;
+    }
+
+    .nav__logo span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav__logo-img {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: var(--r-sm);
+      object-fit: cover;
+    }
+
+    .nav__menu {
+      padding: var(--s-5) 0;
+    }
+
+    .menu-col {
+      gap: var(--s-1);
+    }
+
+    .menu-col>.t-label {
+      margin-bottom: var(--s-1);
+    }
+
+    .page-head h1 {
+      font-size: var(--ly-h1);
+      line-height: 1.04;
+      letter-spacing: var(--display-tracking-xl, var(--display-tracking));
+      margin: var(--s-3) 0 var(--s-4);
+    }
+
+    .page-head p.lead {
+      font-size: var(--ly-lead);
+      line-height: 1.5;
+      max-width: 56ch;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--s-4);
+      padding: var(--s-6);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: var(--bg);
+      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(31, 30, 29, 0.06);
+    }
+
+    .case-card:hover .btn--secondary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .case-card__media {
+      margin: 0 0 var(--s-3);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .case-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal__media {
+      margin: 0 0 var(--s-4);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      max-height: 360px;
+    }
+
+    .modal__media img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .case-card__meta {
+      font-size: var(--t-label);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .case-card h3 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: var(--t-h3);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .case-card p {
+      font-size: var(--t-body);
+      line-height: 1.55;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .modal[hidden] {
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: var(--s-5);
+    }
+
+    .modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 30, 29, 0.56);
+    }
+
+    .modal__dialog {
+      position: relative;
+      z-index: 1;
+      width: min(640px, 100%);
+      max-height: 85svh;
+      overflow-y: auto;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: var(--s-6);
+    }
+
+    .modal__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-4);
+      margin-bottom: var(--s-3);
+    }
+
+    .modal__close {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: var(--r-btn);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .modal__title {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: var(--t-h3);
+      margin: 0 0 var(--s-4);
+    }
+
+    .modal__body p {
+      margin: 0 0 var(--s-3);
+      line-height: 1.6;
+    }
+
+    .modal__foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+      margin-top: var(--s-5);
+    }
+
+    .footer__col a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 639px) {
+      .nav__actions {
+        display: none;
+      }
+
+      .nav__logo {
+        font-size: 16px;
+        gap: 8px;
+        max-width: calc(100% - 56px);
+      }
+
+      .nav__logo-img {
+        width: 26px;
+        height: 26px;
+      }
+
+      .footer__col {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+  <script>document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)</script>
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a class="nav__logo" href="index.html">
+        <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+        <span>Shree OM Homeo Clinic</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item">
+          <a class="nav__link" href="specialties.html">Specialties <svg class="chev" viewBox="0 0 12 12"
+              aria-hidden="true">
+              <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg></a>
+          <div class="nav__menu">
+            <div class="wrap grid">
+              <div class="menu-col span-3">
+                <p class="t-label">Systemic &amp; Nerve</p>
+                <a href="specialty.html?id=1">Nerve &amp; spine<span>Syrinx, fibromyalgia, sciatica</span></a>
+                <a href="specialty.html?id=4">Autoimmune &amp; joints<span>Rheumatoid arthritis, mobility</span></a>
+                <a href="specialty.html?id=10">Neurology &amp; sleep<span>Epilepsy, anxiety, sleep</span></a>
+              </div>
+              <div class="menu-col span-3">
+                <p class="t-label">Organ &amp; Oncology</p>
+                <a href="specialty.html?id=3">Kidney disorders<span>FSGS, proteinuria, nephrotic care</span></a>
+                <a href="specialty.html?id=5">Gynecology &amp; breast<span>Cysts, fibroids, supportive care</span></a>
+                <a href="specialty.html?id=9">Cardio-metabolic<span>Hypertension, diabetes, cholesterol</span></a>
+                <a href="specialties.html">All specialties<span>Browse complete chronic care directory</span></a>
+              </div>
+              <div class="menu-col span-3 start-10">
+                <p class="t-label">Consultations</p>
+                <a href="index.html#appointment">Book an appointment<span>Mon – Sat, 10:00 – 18:00</span></a>
+                <a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">WhatsApp clinic<span>+91 99480 64669</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav__item"><a class="nav__link" href="index.html#clinic">Clinic</a></div>
+        <div class="nav__item"><a class="nav__link" href="index.html#biography">Physician</a></div>
+        <div class="nav__item"><a class="nav__link" href="cases.html" aria-current="page">Cases</a></div>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="index.html#appointment">Request an appointment</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-head">
+      <div class="wrap">
+        <a class="t-small muted" href="index.html#cases">&larr; Back to home</a>
+        <h1>Six documented cases</h1>
+        <p class="lead">De-identified follow-up summaries from Shree OM Homeo Clinic. Outcomes vary by patient,
+          condition, and duration of care.</p>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="all-cases" style="--h: 1" aria-labelledby="all-cases-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="all-cases-h">Documented follow-ups. <span class="muted">De-identified to protect patient
+              privacy.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="case-card span-4">
+            <div>
+              <figure class="case-card__media"><img src="assets/img/cases/01-pulmonary-fibrosis.webp"
+                  alt="Pulmonary Fibrosis diagram comparing normal lungs and lungs with Idiopathic Pulmonary Fibrosis"
+                  width="600" height="600"></figure>
+              <p class="case-card__meta">Case 01 · Respiratory · Male, 58 years</p>
+              <h3>Pulmonary Fibrosis (Lung Fibrosis)</h3>
+              <p>Persistent cough, breathlessness and reduced exercise tolerance. Individualized supportive care
+                alongside prescribed respiratory treatment.</p>
+            </div>
+            <a class="btn btn--secondary" href="case.html?id=1">Read case summary</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <figure class="case-card__media"><img src="assets/img/cases/02-fibromyalgia.webp"
+                  alt="Fibromyalgia tender points and widespread muscle pain diagram" width="600" height="600"></figure>
+              <p class="case-card__meta">Case 02 · Nerve &amp; Muscle · Female, 42 years</p>
+              <h3>Fibromyalgia</h3>
+              <p>Widespread body pain, fatigue, disturbed sleep and muscle tenderness. Individualized supportive care
+                and symptom management.</p>
+            </div>
+            <a class="btn btn--secondary" href="case.html?id=2">Read case summary</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <figure class="case-card__media"><img src="assets/img/cases/03-allergic-rhinitis.webp"
+                  alt="Allergic Rhinitis triggers diagram showing dust, pollen, and pet hair" width="600" height="600">
+              </figure>
+              <p class="case-card__meta">Case 03 · ENT &amp; Allergies · Male, 29 years</p>
+              <h3>Chronic Allergic Rhinitis</h3>
+              <p>Frequent sneezing, nasal congestion, watery nose and pollen sensitivity. Individualized supportive care
+                and identification of allergy triggers.</p>
+            </div>
+            <a class="btn btn--secondary" href="case.html?id=3">Read case summary</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <p class="case-card__meta">Case 04 · Clinic follow-up</p>
+              <h3>Case summary 04</h3>
+              <p>Share the details for your fourth documented case and it will be added here.</p>
+            </div>
+            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <p class="case-card__meta">Case 05 · Clinic follow-up</p>
+              <h3>Case summary 05</h3>
+              <p>Share the details for your fifth documented case and it will be added here.</p>
+            </div>
+            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <p class="case-card__meta">Case 06 · Clinic follow-up</p>
+              <h3>Case summary 06</h3>
+              <p>Share the details for your sixth documented case and it will be added here.</p>
+            </div>
+            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
+          </article>
+        </div>
+        <p class="t-small" style="margin-top: var(--s-5);">Outcomes vary by patient, condition, and duration of care.
+          Summaries are de-identified to protect patient privacy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer closing" id="contact" aria-label="Clinic footer">
+    <div class="wrap">
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href="index.html">
+              <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+              <span>Shree OM Homeo Clinic</span>
+            </a>
+            <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam, Hyderabad.
+            </p>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Clinic</h3>
+            <ul>
+              <li><a href="specialties.html">All specialties</a></li>
+              <li><a href="index.html#clinic">Inside the clinic</a></li>
+              <li><a href="index.html#biography">Dr. Rachana Tiwari</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Outcomes</h3>
+            <ul>
+              <li><a href="cases.html">All 6 cases</a></li>
+              <li><a href="index.html#appointment">Request an appointment</a></li>
+            </ul>
+          </div>
+          <a class="btn btn--secondary" href="case.html?id=3">Read case summary</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <figure class="case-card__media"><img src="assets/img/cases/04-pterygium.webp"
+                  alt="Pterygium diagram showing abnormal growth of the conjunctiva on the cornea" width="600"
+                  height="600"></figure>
+              <p class="case-card__meta">Case 04 · Ophthalmology · Female, 46 years</p>
+              <h3>Pterygium (Eye Condition)</h3>
+              <p>Eye redness, irritation, watering and visible tissue growth. Ophthalmologist-led assessment and
+                appropriate eye care.</p>
+            </div>
+            <a class="btn btn--secondary" href="case.html?id=4">Read case summary</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <figure class="case-card__media"><img src="assets/img/cases/05-nephrotic-syndrome.webp"
+                  alt="Nephrotic Syndrome diagram showing glomerulus filtration and protein leaking in urine"
+                  width="600" height="600"></figure>
+              <p class="case-card__meta">Case 05 · Kidney &amp; Nephrology · Male child, 8 years</p>
+              <h3>Nephrotic Syndrome</h3>
+              <p>History of swelling around the eyes and feet and protein in urine. Coordinated with specialist
+                nephrology care and regular monitoring.</p>
+            </div>
+            <a class="btn btn--secondary" href="case.html?id=5">Read case summary</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <p class="case-card__meta">Case 06 · Clinic follow-up</p>
+              <h3>Case summary 06</h3>
+              <p>Share the details for your sixth documented case and it will be added here.</p>
+            </div>
+            <a class="btn btn--secondary" href="index.html#appointment">Request an appointment</a>
+          </article>
+        </div>
+        <p class="t-small" style="margin-top: var(--s-5);">Outcomes vary by patient, condition, and duration of care.
+          Summaries are de-identified to protect patient privacy.</p>
+      </div>
+      </section>
+      </main>
+
+      <footer class="footer closing" id="contact" aria-label="Clinic footer">
+        <div class="wrap">
+          <div class="closing__links">
+            <div class="grid">
+              <div class="span-4 stack-4">
+                <a class="nav__logo" href="index.html">
+                  <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+                  <span>Shree OM Homeo Clinic</span>
+                </a>
+                <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam,
+                  Hyderabad.</p>
+              </div>
+              <div class="footer__legal">
+                <span>&copy; 2026 Shree OM Homeo Clinic &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a
+                    href="terms.html">Terms</a></span>
+                <div class="socials"></div>
+              </div>
+            </div>
+          </div>
+      </footer>
+
+      <div class="modal" id="detail-modal" hidden aria-hidden="true">
+        <div class="modal__backdrop" data-close-modal></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal__head">
+            <p class="t-label muted" id="modal-eyebrow"></p>
+            <button class="modal__close" type="button" aria-label="Close dialog" data-close-modal>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <a class="btn btn--secondary" href="case.html?id=5">Read case summary</a>
+          </article>
+          <article class="case-card span-4">
+            <div>
+              <figure class="case-card__media"><img src="assets/img/cases/06-syringomyelia.webp"
+                  alt="Syringomyelia (Syrinx) spinal cord diagram" width="600" height="600"></figure>
+              <p class="case-card__meta">Case 06 · Nerve &amp; Spine · Female, 34 years</p>
+              <h3>Syringomyelia (Syrinx)</h3>
+              <p>History of neck and back discomfort, altered sensations and neurological symptoms. MRI findings
+                reviewed alongside neurological evaluation.</p>
+            </div>
+            <a class="btn btn--secondary" href="case.html?id=6">Read case summary</a>
+          </article>
+        </div>
+        <p class="t-small" style="margin-top: var(--s-5);">Outcomes vary by patient, condition, and duration of care.
+          Summaries are de-identified to protect patient privacy.</p>
+      </div>
+      </section>
+      </main>
+
+      <footer class="footer closing" id="contact" aria-label="Clinic footer">
+        <div class="wrap">
+          <div class="closing__links">
+            <div class="grid">
+              <div class="span-4 stack-4">
+                <a class="nav__logo" href="index.html">
+                  <img class="nav__logo-img" src="assets/logo.jpg" alt="" width="32" height="32">
+                  <span>Shree OM Homeo Clinic</span>
+                </a>
+                <p class="footer__lede">Chronic disease homeopathic clinic led by Dr. Rachana Tiwari in Nacharam,
+                  Hyderabad.</p>
+              </div>
+            </div>
+
+            <script type="module" src="assets/system.js"></script>
+            <script type="module" src="assets/motion/motion.js"></script>
+            <script type="module" src="assets/layout/layout.js"></script>
+            <script src="app.js?v=2"></script>
+</body>
+
+</html>
