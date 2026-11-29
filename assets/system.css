@@ -778,23 +778,15 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
    with the menu button 12px after it; the plain words go to the sheet */
 @media (max-width: 1023px) {
   .nav__bar { gap: var(--s-3); }
-  .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
-  .nav:not(.is-open) .nav__actions > :not(.btn--primary) { display: none; }
-  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
+  .nav:not(.is-open) .nav__actions { display: none !important; }
+  .nav:not(.is-open) .nav__toggle { display: inline-grid !important; margin-left: auto !important; }
 }
 @media (max-width: 639px) {
-  /* a long name (15 characters, "Verdigris Works"), the main button and the menu button fit 342px (390 wide) on
-     one line each, with no page CSS: the name steps down with the screen (18px at 390), the button is the small
-     size, and the three sit 8px apart. A name of 17 characters or more is the client's to shorten to its mark. */
   .nav__bar { gap: var(--s-2); }
   .nav__logo { font-size: clamp(16px, 4.6vw, 20px); gap: 6px; white-space: nowrap; }
   .nav__logo .mark:not(.mark--initial) { width: 20px; height: 20px; }
-  .nav:not(.is-open) .nav__actions .btn { height: 44px; padding-inline: var(--s-3); font-size: var(--t-small); }
-  /* with the phone action bar the bar's button is the action's copy at the foot: the nav's goes into the sheet, so
-     the first screen shows it once, the hero's (the bar waits until that has scrolled away; without script, twice
-     at most, the hero's and the bar's; copy.md rule 5, action-repeat) */
-  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions { display: none; }
-  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+  .nav:not(.is-open) .nav__actions { display: none !important; }
+  .nav:not(.is-open) .nav__toggle { display: inline-grid !important; margin-left: auto !important; }
 }
 /* no script: the sheet cannot open, so the words stay in the bar (it scrolls sideways) and the dead menu button goes */
 @media (scripting: none) and (max-width: 1023px) {
