@@ -237,7 +237,6 @@ main.content-flow > :is(section, .section) > :is(.wrap, .container),
 body.content-page main > :is(section, .section) > :is(.wrap, .container) {
   height: auto !important;
   min-height: 0 !important;
-  display: block !important;
 }
 main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { position: relative; z-index: 1; height: 100%; }
 main > :is(section, .section) > :is(.wrap, .container):not(.grid) { display: flex; flex-direction: column; }
