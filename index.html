@@ -160,6 +160,21 @@ footer.closing > .wrap {
 .appt-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
 @media (min-width: 1024px) {
   #appointment .span-6.start-7 { align-self: center; }
+  main > section.hero.hero--split {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: calc(var(--nav, 72px) + var(--s-6)) 0 var(--s-6) !important;
+  }
+  .hero--split .hero__grid {
+    align-items: center;
+  }
+  .hero--split .hero__media {
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    max-height: 540px;
+    width: 100%;
+    align-self: center;
+  }
 }
 .appt-card__head { margin: 0 0 var(--s-5); }
 .appt-card__head h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); margin: 0 0 var(--s-1); }
