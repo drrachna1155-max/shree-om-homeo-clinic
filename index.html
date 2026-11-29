@@ -136,6 +136,9 @@ footer.closing > .wrap {
 .modal__note { padding: var(--s-3) var(--s-4); border-left: 2px solid var(--accent); background: var(--surface); border-radius: var(--r-sm); font-size: var(--t-small); margin: var(--s-4) 0; }
 .modal__disclaimer { font-size: var(--t-label); color: var(--muted); line-height: 1.55; border-top: 1px solid var(--line); padding-top: var(--s-3); margin-top: var(--s-4); }
 .modal__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+#specialties .section-head { max-width: 780px; margin-bottom: var(--s-5); display: grid; gap: var(--s-2); }
+#specialties-h { font-size: clamp(20px, 2vw + 10px, 32px); line-height: 1.25; letter-spacing: -0.015em; }
+#specialties-h .muted { display: block; font-family: var(--font-text); font-size: clamp(14px, 0.4vw + 12px, 16px); font-weight: 400; line-height: 1.5; color: var(--muted); margin-top: var(--s-2); letter-spacing: normal; }
 @media (max-width: 1023px) {
   .bio-photo { margin-top: var(--s-6); }
   main > section.hero.hero--split { height: auto; min-height: 0; padding: calc(var(--nav, 72px) + var(--s-6)) 0 var(--s-7); }
@@ -158,6 +161,10 @@ footer.closing > .wrap {
   .appt-card { padding: var(--s-5); }
   .case-card { padding: var(--s-5); }
   .rows > li { gap: var(--s-2) var(--s-3); }
+  main > section#specialties { padding-top: var(--s-6); padding-bottom: var(--s-6); }
+  #specialties .section-head { margin-bottom: var(--s-4); }
+  #specialties-h { font-size: clamp(18px, 4.8vw, 22px); line-height: 1.25; }
+  #specialties-h .muted { font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
 }
 @media (max-width: 479px) {
   .appt-card .btn-row .btn { width: 100%; justify-content: center; }
