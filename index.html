@@ -143,7 +143,8 @@ footer.closing > .wrap {
 }
 @media (max-width: 639px) {
   .hero--split { height: auto; min-height: 0; padding-bottom: var(--s-6); }
-  .hero--split .hero__media { min-height: 240px; }
+  .hero--split .hero__media { height: auto; min-height: 0; aspect-ratio: 3 / 4; align-self: center; }
+  .hero--split .hero__media > img { object-position: 55% 45%; }
   .hero--split h1 { font-size: clamp(22px, 5.6vw, 36px); }
   .hero--split .hero__lead { font-size: clamp(13px, 3.3vw, 16px); }
   .hero--split .hero__kicker { font-size: clamp(11px, 2.7vw, 13px); }
@@ -151,11 +152,11 @@ footer.closing > .wrap {
   .hero--split .btn-row { gap: var(--s-2); margin-top: var(--s-4); }
   .hero--split .btn { font-size: clamp(12px, 3vw, 14px); padding: 8px 12px; min-height: 38px; }
   .hero--split .hero__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); margin-top: var(--s-4); padding-top: var(--s-3); }
-  .hero--split .hero__stats dt { font-size: 10px; }
-  .hero--split .hero__stats dd { font-size: clamp(13px, 3.4vw, 18px); }
-  .hero--split .ly-float { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 8px 10px; }
-  .hero--split .ly-float__row { font-size: 10px; }
-  .hero--split .ly-float__title { font-size: 11px; }
+  .hero--split .hero__stats dt { font-size: 10px; line-height: 1.25; }
+  .hero--split .hero__stats dd { font-size: clamp(12px, 3vw, 16px); line-height: 1.2; overflow-wrap: break-word; }
+  .hero--split .ly-float { left: 6px; right: 6px; bottom: 6px; width: auto; padding: 6px 8px; gap: 2px; }
+  .hero--split .ly-float__row { font-size: 9px; gap: 4px; flex-wrap: wrap; }
+  .hero--split .ly-float__title { font-size: 10px; line-height: 1.2; }
   .nav__actions { display: none; }
   .nav__logo { font-size: 16px; gap: 8px; max-width: calc(100% - 56px); }
   .nav__logo-img { width: 26px; height: 26px; }
