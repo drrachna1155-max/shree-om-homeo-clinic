@@ -1,6 +1,6 @@
-# Shree OM Homeo Clinic
+# Shree Om Homeo Clinic
 
-Static website for **Shree OM Homeo Clinic** (led by **Dr. Rachana Tiwari, BHMS, MD (Homeo)**, CCH Reg. No. 6266) in Raghavendra Nagar, Nacharam, Hyderabad.
+Static website for **Shree Om Homeo Clinic** (led by **Dr. Rachana Tiwari, BHMS, MD (Homeo)**, CCH Reg. No. 6266) in Raghavendra Nagar, Nacharam, Hyderabad.
 
 ## Pages
 

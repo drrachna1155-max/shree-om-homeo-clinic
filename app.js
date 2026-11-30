@@ -591,7 +591,7 @@
       : 0;
     const item = specialtiesData[idx];
     const imgSrc = specialtyImages[idx];
-    document.title = `${item.title} · Shree OM Homeo Clinic`;
+    document.title = `${item.title} · Shree Om Homeo Clinic`;
     document.getElementById("detail-eyebrow").textContent = item.eyebrow;
     document.getElementById("detail-title").textContent = item.pageTitle || item.title;
     document.getElementById("detail-media").innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" width="800" height="600">`;
@@ -630,7 +630,7 @@
       ? Math.max(0, Math.min(casesData.length - 1, Number(idParam) - 1))
       : 0;
     const item = casesData[idx];
-    document.title = `${item.title} · Shree OM Homeo Clinic`;
+    document.title = `${item.title} · Shree Om Homeo Clinic`;
     document.getElementById("case-eyebrow").textContent = item.eyebrow;
     document.getElementById("case-title").textContent = item.title;
     document.getElementById("case-meta").textContent = item.meta;
