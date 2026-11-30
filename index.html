@@ -16,11 +16,98 @@
     content="Individualised homeopathic care across twenty chronic disease areas. Monday to Saturday, 10:00 to 18:00.">
   <meta property="og:image" content="share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#eeecea">
   <meta name="site-kind" content="other">
   <meta name="page-type" content="service">
-  <meta name="google-site-verification" content="google9b4dee9dff3e28b6">
+
+  <!-- Structured Data for Google Sitelinks & Business Profile -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalClinic",
+        "@id": "https://www.shreeomhomeo.com/#clinic",
+        "name": "Shree Om Homeo Clinic",
+        "url": "https://www.shreeomhomeo.com/",
+        "logo": "https://www.shreeomhomeo.com/favicon-192x192.png",
+        "image": "https://www.shreeomhomeo.com/assets/img/clinic-consultation-room.webp",
+        "description": "Chronic disease homeopathic care led by Dr. Rachana Tiwari, BHMS, MD (Homeo) in Nacharam, Hyderabad.",
+        "telephone": "+91-81256-35979",
+        "medicalSpecialty": "Homeopathic",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Raghavendra Nagar",
+          "addressLocality": "Nacharam",
+          "addressRegion": "Telangana",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00",
+            "closes": "18:00"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.shreeomhomeo.com/#website",
+        "url": "https://www.shreeomhomeo.com/",
+        "name": "Shree Om Homeo Clinic",
+        "publisher": { "@id": "https://www.shreeomhomeo.com/#clinic" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://www.shreeomhomeo.com/#sitelinks",
+        "name": "Clinic Services and Information",
+        "itemListElement": [
+          {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Specialties",
+            "description": "Chronic care specialties including nerve, skin, kidney, autoimmune, and metabolic conditions.",
+            "url": "https://www.shreeomhomeo.com/specialties.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "Biography",
+            "description": "Learn about Dr. Rachana Tiwari, BHMS, MD (Homeo) and over 15 years of practice.",
+            "url": "https://www.shreeomhomeo.com/biography.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "Inside the Clinic",
+            "description": "Tour our clinic spaces, consultation rooms, and patient visit checklist.",
+            "url": "https://www.shreeomhomeo.com/clinic.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "Case Summaries",
+            "description": "Documented patient outcomes, case timelines, and chronic disease follow-ups.",
+            "url": "https://www.shreeomhomeo.com/cases.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "Request an Appointment",
+            "description": "Book a consultation at Shree Om Homeo Clinic in Nacharam, Hyderabad.",
+            "url": "https://www.shreeomhomeo.com/#appointment"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1139,7 +1226,7 @@
               </div>
               <div class="menu-col span-3 start-10">
                 <p class="t-label">Consultations</p>
-                <a href="#appointment">Book an appointment<span>Mon – Sat, 10:00 – 18:00</span></a>
+                <a href="#appointment">Book an appointment<span>Mon - Sat, 10:00 - 18:00</span></a>
                 <a href="tel:+918125635979">Call clinic<span>+91 81256 35979 / +91 99480 64669</span></a>
                 <a href="https://wa.me/919948064669" target="_blank" rel="noopener noreferrer">WhatsApp clinic<span>+91
                     99480 64669</span></a>
@@ -1212,7 +1299,7 @@
               alt="Dr. Rachana Tiwari reviewing patient records during a consultation at Shree Om Homeo Clinic"
               style="--ly-pos: 50% 26%" fetchpriority="high" data-source="client" data-subject="consultation room">
             <div class="ly-float">
-              <div class="ly-float__row"><span class="ly-live">Mon – Sat</span><span>10:00 – 18:00</span></div>
+              <div class="ly-float__row"><span class="ly-live">Mon - Sat</span><span>10:00 - 18:00</span></div>
               <div class="ly-float__title">Raghavendra Nagar, Nacharam</div>
             </div>
           </div>
@@ -1299,7 +1386,7 @@
             <p>Raghavendra Nagar, Nacharam, Hyderabad (behind Vaijanthi Theatre).</p>
           </div>
           <ul class="clinic-facts">
-            <li><span>Hours</span><span>Monday – Saturday, 10:00 – 18:00</span></li>
+            <li><span>Hours</span><span>Monday - Saturday, 10:00 - 18:00</span></li>
             <li><span>Phone</span><span><a href="tel:+918125635979">+91 81256 35979</a> / <a
                   href="tel:+919948064669">+91 99480 64669</a></span></li>
             <li><span>Email</span><a href="mailto:drrachna1155@gmail.com">drrachna1155@gmail.com</a></li>
@@ -1359,7 +1446,7 @@
                 <p class="field__error" id="f-date-err" hidden>Choose a preferred consultation date.</p>
               </div>
               <div class="field">
-                <label for="f-time">Preferred time (Mon – Sat)</label>
+                <label for="f-time">Preferred time (Mon - Sat)</label>
                 <select id="f-time" name="preferredTime">
                   <option value="10:00">10:00 AM</option>
                   <option value="10:30">10:30 AM</option>
@@ -1464,7 +1551,7 @@
           <div class="span-2 footer__col">
             <h3>Hours</h3>
             <ul>
-              <li>Mon – Sat: 10:00 – 18:00</li>
+              <li>Mon - Sat: 10:00 - 18:00</li>
               <li>Sunday: Closed</li>
             </ul>
           </div>
